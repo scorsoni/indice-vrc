@@ -1,0 +1,467 @@
+<!doctype html>
+<html lang="pt-BR" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Indica VCR - Vontade Repentina de Cagar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-amber-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200 font-sans transition-colors duration-500 bg-pattern min-h-screen"
+  >
+    <!-- Emojis flutuantes de fundo -->
+    <div id="floating-emojis" class="pointer-events-none"></div>
+
+    <!-- Mascote interativo -->
+    <div id="mascot" class="mascot" title="Clique em mim!">💩</div>
+
+    <!-- Container de confetti -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <!-- Toast notifications -->
+    <div id="toast-container"></div>
+
+    <div id="app" class="container mx-auto p-4 max-w-2xl relative z-10">
+      <!-- Header com animações -->
+      <header class="text-center mb-8 animate-slide-down">
+        <div class="flex justify-center items-center gap-3 mb-2">
+          <span class="logo-emoji text-5xl cursor-pointer" id="logo-toilet"
+            >🚽</span
+          >
+          <div>
+            <h1 class="text-4xl font-extrabold title-text">Índice VCR</h1>
+            <p class="subtitle text-gray-600 dark:text-gray-400">
+              Vontade Repentina de Cagar
+            </p>
+          </div>
+          <span
+            class="logo-emoji text-5xl cursor-pointer"
+            id="logo-poop"
+            style="animation-delay: 0.5s"
+            >💩</span
+          >
+        </div>
+
+        <!-- Toggle tema com animação -->
+        <button
+          id="theme-toggle"
+          class="theme-toggle mt-4 px-4 py-2 rounded-full text-2xl bg-white dark:bg-gray-800 shadow-lg hover:shadow-xl"
+        >
+          <span id="theme-icon">☀️</span>
+        </button>
+      </header>
+
+      <main>
+        <!-- CTA Section - Divertido e Chamativo -->
+        <section
+          class="cta-section relative overflow-hidden bg-gradient-to-br from-amber-500 via-orange-500 to-red-500 dark:from-amber-600 dark:via-orange-600 dark:to-red-600 p-6 rounded-3xl shadow-2xl mb-8 text-white animate-slide-up"
+        >
+          <!-- Emojis decorativos flutuantes -->
+          <div
+            class="absolute top-2 left-4 text-4xl opacity-20 animate-bounce-slow"
+          >
+            💩
+          </div>
+          <div
+            class="absolute top-4 right-6 text-3xl opacity-20 animate-wiggle"
+          >
+            🚽
+          </div>
+          <div
+            class="absolute bottom-2 left-8 text-2xl opacity-20 animate-pulse-emoji"
+          >
+            🧻
+          </div>
+          <div
+            class="absolute bottom-4 right-4 text-3xl opacity-20 animate-bounce-slow"
+            style="animation-delay: 0.5s"
+          >
+            💨
+          </div>
+
+          <div class="relative z-10 text-center">
+            <!-- Badge -->
+            <div
+              class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-4 py-1 rounded-full text-sm font-semibold mb-4"
+            >
+              <span class="animate-pulse-emoji">🔥</span>
+              <span>O app que você não sabia que precisava</span>
+            </div>
+
+            <!-- Título Principal -->
+            <h2 class="text-2xl md:text-3xl font-extrabold mb-2 drop-shadow-lg">
+              Comeu e apertou?
+              <span class="inline-block animate-wiggle">🫣</span>
+            </h2>
+
+            <!-- Subtítulo Engraçado -->
+            <p class="text-lg md:text-xl font-medium opacity-95 mb-4">
+              Descubra quais alimentos vão te fazer <br class="md:hidden" />
+              <span class="font-bold underline decoration-wavy decoration-2"
+                >correr pro banheiro!</span
+              >
+            </p>
+
+            <!-- Descrição com humor -->
+            <p class="text-sm opacity-80 max-w-md mx-auto mb-4">
+              Avalie suas refeições, compare com os amigos e nunca mais seja
+              pego de surpresa.
+              <span class="font-semibold"
+                >Porque acidentes acontecem... mas podem ser evitados!</span
+              >
+              <span class="inline-block animate-bounce-slow">🚀</span>
+            </p>
+
+            <!-- Mini stats divertidos -->
+            <div class="flex justify-center gap-6 text-xs opacity-90">
+              <div class="flex items-center gap-1">
+                <span>🎯</span>
+                <span>100% científico*</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span>⚡</span>
+                <span>Alertas em tempo real</span>
+              </div>
+              <div class="flex items-center gap-1">
+                <span>🏆</span>
+                <span>Ranking de perigo</span>
+              </div>
+            </div>
+
+            <!-- Disclaimer engraçado -->
+            <p class="text-[10px] opacity-50 mt-3">
+              *pode não ser científico de verdade, mas a urgência é real
+            </p>
+          </div>
+
+          <!-- Efeito de brilho animado -->
+          <div
+            class="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12 animate-shimmer-slow"
+          ></div>
+        </section>
+
+        <!-- Formulário com estilo divertido -->
+        <div
+          class="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg mb-8 animate-slide-up border-2 border-amber-200 dark:border-amber-900"
+        >
+          <div class="flex items-center gap-3 mb-4">
+            <span class="text-3xl animate-bounce-slow">🍽️</span>
+            <h2 class="text-xl font-bold">Adicionar Novo Alimento</h2>
+          </div>
+          <form id="add-item-form" class="flex gap-3">
+            <input
+              type="text"
+              id="new-item-name"
+              placeholder="Ex: PF duvidoso, Sushi do caminhão..."
+              class="input-field flex-grow p-3 rounded-xl bg-gray-50 dark:bg-gray-700 dark:border-gray-600 focus:outline-none text-lg"
+              required
+            />
+            <button
+              type="submit"
+              class="btn-primary text-white font-bold py-3 px-6 rounded-xl whitespace-nowrap"
+            >
+              Adicionar
+            </button>
+          </form>
+        </div>
+
+        <!-- Estatísticas rápidas -->
+        <div id="stats-bar" class="grid grid-cols-3 gap-4 mb-6">
+          <div
+            class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md text-center animate-pop"
+            style="animation-delay: 0.1s"
+          >
+            <span class="text-2xl">📊</span>
+            <p class="text-2xl font-bold" id="total-items">0</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Alimentos</p>
+          </div>
+          <div
+            class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md text-center animate-pop"
+            style="animation-delay: 0.2s"
+          >
+            <span class="text-2xl animate-wiggle">🗳️</span>
+            <p class="text-2xl font-bold" id="total-votes">0</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Votos</p>
+          </div>
+          <div
+            class="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md text-center animate-pop"
+            style="animation-delay: 0.3s"
+          >
+            <span class="text-2xl" id="danger-emoji">⚠️</span>
+            <p class="text-2xl font-bold" id="danger-count">0</p>
+            <p class="text-xs text-gray-500 dark:text-gray-400">Perigosos</p>
+          </div>
+        </div>
+
+        <!-- Lista de Itens -->
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-lg font-bold flex items-center gap-2">
+            <span class="animate-pulse-emoji">📋</span> Ranking de Risco
+          </h2>
+          <div class="flex items-center gap-2">
+            <button
+              id="share-ranking-btn"
+              class="share-btn-small flex items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-blue-500 to-blue-500 text-white text-xs font-semibold rounded-full hover:scale-105 active:scale-95 transition-all shadow-md"
+              title="Compartilhar Ranking"
+            >
+              <span>📤</span>
+              <span class="hidden sm:inline">Compartilhar</span>
+            </button>
+            <button
+              id="download-ranking-btn"
+              class="share-btn-small flex items-center gap-1 px-3 py-1.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-semibold rounded-full hover:scale-105 active:scale-95 transition-all shadow-md"
+              title="Baixar Imagem"
+            >
+              <span>📥</span>
+              <span class="hidden sm:inline">Baixar</span>
+            </button>
+          </div>
+        </div>
+        <div id="items-list" class="space-y-3">
+          <!-- Itens serão injetados aqui pelo JavaScript -->
+        </div>
+      </main>
+
+      <!-- Rodapé divertido -->
+      <footer
+        class="text-center mt-12 py-6 text-sm text-gray-500 dark:text-gray-400"
+      >
+        <p class="flex items-center justify-center gap-2">
+          Feito com <span class="animate-pulse-emoji">❤️</span> e muito
+          <span class="animate-bounce-slow">☕</span>
+        </p>
+        <p class="mt-2 text-xs opacity-60">
+          Lembre-se: sempre tenha um banheiro por perto! 🚻
+        </p>
+      </footer>
+    </div>
+
+    <!-- Modal para Avaliação - Redesenhado -->
+    <div
+      id="rating-modal"
+      class="modal-backdrop fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="modal-content bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 w-full max-w-md text-center"
+      >
+        <!-- Header do Modal -->
+        <div class="mb-6">
+          <span class="text-5xl block mb-3" id="modal-emoji">🤔</span>
+          <h3 class="text-2xl font-extrabold">Avaliar</h3>
+          <p
+            class="text-xl font-bold text-amber-600 dark:text-amber-400"
+            id="modal-item-name"
+          ></p>
+        </div>
+
+        <!-- Pergunta -->
+        <p class="text-gray-600 dark:text-gray-400 mb-6 text-lg">
+          Qual o nível de
+          <span class="font-bold text-amber-600">urgência</span>?
+        </p>
+
+        <!-- Indicador de Emoji baseado no valor -->
+        <div class="emoji-indicator mb-4" id="emoji-indicator">😌</div>
+
+        <!-- Slider com emojis nas pontas -->
+        <div class="flex items-center justify-center gap-4 mb-6 px-4">
+          <span class="text-3xl tooltip" data-tooltip="Tranquilo">😌</span>
+          <input
+            type="range"
+            id="rating-input"
+            min="0"
+            max="10"
+            value="5"
+            class="w-full h-3 rounded-lg cursor-pointer"
+          />
+          <span class="text-3xl tooltip" data-tooltip="SOCORRO!">🥵</span>
+        </div>
+
+        <!-- Valor do Rating com animação -->
+        <div class="mb-8">
+          <p class="rating-display medium" id="rating-value">5</p>
+          <p
+            class="text-sm text-gray-500 dark:text-gray-400"
+            id="rating-description"
+          >
+            Moderado
+          </p>
+        </div>
+
+        <!-- Botões -->
+        <div class="flex justify-center gap-4">
+          <button
+            id="cancel-rating"
+            class="px-8 py-3 bg-gray-200 dark:bg-gray-700 rounded-xl font-semibold hover:bg-gray-300 dark:hover:bg-gray-600 transition-all hover:scale-105 active:scale-95"
+          >
+            Cancelar
+          </button>
+          <button
+            id="submit-rating"
+            class="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 text-white font-bold rounded-xl hover:from-amber-600 hover:to-orange-600 transition-all hover:scale-105 active:scale-95 shadow-lg"
+          >
+            <span class="flex items-center gap-2">
+              <span>Confirmar</span>
+              <span id="submit-emoji">✅</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Confirmação para Deletar -->
+    <div
+      id="delete-modal"
+      class="modal-backdrop fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="modal-content bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-8 w-full max-w-sm text-center"
+      >
+        <span class="text-5xl block mb-4">🗑️</span>
+        <h3 class="text-xl font-bold mb-2">Deletar Item?</h3>
+        <p
+          class="text-gray-600 dark:text-gray-400 mb-6"
+          id="delete-item-name"
+        ></p>
+        <div class="flex justify-center gap-4">
+          <button
+            id="cancel-delete"
+            class="px-6 py-2 bg-gray-200 dark:bg-gray-700 rounded-xl font-semibold hover:scale-105 active:scale-95 transition-all"
+          >
+            Cancelar
+          </button>
+          <button
+            id="confirm-delete"
+            class="px-6 py-2 bg-red-500 text-white font-bold rounded-xl hover:bg-red-600 hover:scale-105 active:scale-95 transition-all"
+          >
+            Deletar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Compartilhamento -->
+    <div
+      id="share-modal"
+      class="modal-backdrop fixed inset-0 bg-black/60 hidden items-center justify-center p-4 z-50"
+    >
+      <div
+        class="modal-content bg-white dark:bg-gray-800 rounded-3xl shadow-2xl p-6 w-full max-w-md"
+      >
+        <!-- Header -->
+        <div class="text-center mb-6">
+          <span class="text-5xl block mb-3 animate-bounce-slow">📤</span>
+          <h3 class="text-2xl font-extrabold">Compartilhar</h3>
+          <p class="text-gray-500 dark:text-gray-400 text-sm mt-1">
+            Mostre pros amigos o perigo que você enfrenta!
+          </p>
+        </div>
+
+        <!-- Preview do Card -->
+        <div
+          id="share-preview"
+          class="share-card-preview bg-gradient-to-br from-amber-100 to-orange-100 dark:from-gray-700 dark:to-gray-600 p-4 rounded-2xl mb-6 shadow-inner"
+        >
+          <div class="text-center">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mb-2">Preview</p>
+            <div id="preview-content" class="text-sm">
+              <!-- Conteúdo gerado dinamicamente -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Botões de Redes Sociais -->
+        <div class="mb-6">
+          <p
+            class="text-sm font-semibold text-gray-600 dark:text-gray-300 mb-3 text-center"
+          >
+            Compartilhar em:
+          </p>
+          <div class="grid grid-cols-4 gap-3">
+            <button
+              class="share-social-btn whatsapp"
+              data-network="whatsapp"
+              title="WhatsApp"
+            >
+              <span class="text-2xl">📱</span>
+              <span class="text-xs mt-1">WhatsApp</span>
+            </button>
+            <button
+              class="share-social-btn twitter"
+              data-network="twitter"
+              title="Twitter/X"
+            >
+              <span class="text-2xl">🐦</span>
+              <span class="text-xs mt-1">Twitter</span>
+            </button>
+            <button
+              class="share-social-btn facebook"
+              data-network="facebook"
+              title="Facebook"
+            >
+              <span class="text-2xl">👤</span>
+              <span class="text-xs mt-1">Facebook</span>
+            </button>
+            <button
+              class="share-social-btn telegram"
+              data-network="telegram"
+              title="Telegram"
+            >
+              <span class="text-2xl">✈️</span>
+              <span class="text-xs mt-1">Telegram</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Ações Extras -->
+        <div class="flex gap-3 mb-4">
+          <button
+            id="copy-link-btn"
+            class="flex-1 flex items-center justify-center gap-2 py-3 bg-gray-100 dark:bg-gray-700 rounded-xl font-semibold hover:bg-gray-200 dark:hover:bg-gray-600 transition-all hover:scale-105 active:scale-95"
+          >
+            <span>📋</span>
+            <span>Copiar Texto</span>
+          </button>
+          <button
+            id="download-image-btn"
+            class="flex-1 flex items-center justify-center gap-2 py-3 bg-gradient-to-r from-green-500 to-emerald-500 text-white rounded-xl font-semibold transition-all hover:scale-105 active:scale-95 shadow-md"
+          >
+            <span>📥</span>
+            <span>Baixar Imagem</span>
+          </button>
+        </div>
+
+        <!-- Native Share (se disponível) -->
+        <button
+          id="native-share-btn"
+          class="w-full py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-xl font-bold transition-all hover:scale-105 active:scale-95 shadow-lg hidden"
+        >
+          <span class="flex items-center justify-center gap-2">
+            <span>🚀</span>
+            <span>Compartilhar...</span>
+          </span>
+        </button>
+
+        <!-- Fechar -->
+        <button
+          id="close-share-modal"
+          class="w-full mt-4 py-2 text-gray-500 dark:text-gray-400 font-semibold hover:text-gray-700 dark:hover:text-gray-200 transition-all"
+        >
+          Fechar
+        </button>
+      </div>
+    </div>
+
+    <!-- Canvas oculto para gerar imagem -->
+    <canvas id="share-canvas" class="hidden"></canvas>
+
+    <script src="app.js"></script>
+  </body>
+</html>
